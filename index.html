@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MGF Inc. · Voice Productions</title>
+<meta name="description" content="MGF Inc. Voice Productions — documentary narration, voiceover, short-form video, and audio post-production in Burlington, KY.">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/">MGF Inc. <span>· Voice Productions</span></a>
+    <nav aria-label="Main">
+      <a href="/#about">About</a>
+      <a href="/#services">Services</a>
+      <a href="/#contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">MGF Inc. · Voice Productions</p>
+    <h1>Voice Productions</h1>
+    <p class="lead">Voice Productions is the digital media and audio production division of MGF Inc., creating documentary narration, voiceover, and short-form video series.</p>
+    <a class="btn" href="#contact">Get in Touch</a>
+    <a class="btn ghost" href="#services">Our Services</a>
+  </div>
+</section>
+
+<section id="services" class="alt">
+  <div class="wrap">
+    <h2>Services</h2>
+    <p class="sub">Full-service audio and video production, from script to finished delivery.</p>
+    <div class="cards">
+      <div class="card"><div class="num">01</div><h3>Documentary Narration &amp; Voiceover</h3><p>Clear, engaging narration and voiceover for documentaries, explainers, and branded stories.</p></div>
+      <div class="card"><div class="num">02</div><h3>Short-Form Video Production</h3><p>Short-form video series built for YouTube, TikTok, and social platforms.</p></div>
+      <div class="card"><div class="num">03</div><h3>Audio Mastering &amp; Post-Production</h3><p>Editing, mixing, and mastering that delivers clean, consistent, broadcast-ready audio.</p></div>
+      <div class="card"><div class="num">04</div><h3>Channel &amp; Content Operations</h3><p>Channel setup, publishing, scheduling, and ongoing content management.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap two">
+    <div>
+      <h2>About MGF Inc.</h2>
+      <p class="sub">MGF Inc. is rooted in Burlington, Kentucky, in the Greater Cincinnati area. Voice Productions brings the same straightforward, reliable production standards to every project: clear communication, dependable schedules, and finished work that meets spec.</p>
+      <p>Whether it is a single narration track or an ongoing short-form series, we focus on quality, consistency, and follow-through.</p>
+    </div>
+    <div class="facts">
+      <h3>Burlington, KY · Greater Cincinnati</h3>
+      <p>1400 Production Dr<br>Burlington, KY 41005</p>
+      <p><a href="tel:+15133064002">(513) 306-4002</a></p>
+      <p><a href="mailto:voices@mgfinc.com">voices@mgfinc.com</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="alt">
+  <div class="wrap">
+    <h2>Contact &amp; Customer Support</h2>
+    <p class="sub">Questions about a project or need support? Reach us by phone or email, or send an inquiry below.</p>
+    <div class="contact-grid">
+      <ul class="clist">
+        <li><strong>Phone</strong><a href="tel:+15133064002">(513) 306-4002</a></li>
+        <li><strong>Voice Productions</strong><a href="mailto:voices@mgfinc.com">voices@mgfinc.com</a></li>
+        <li><strong>Customer Support</strong><a href="mailto:support@mgfinc.com">support@mgfinc.com</a></li>
+        <li><strong>Address</strong>1400 Production Dr, Burlington, KY 41005</li>
+      </ul>
+      <form class="inquiry" id="inquiry" action="mailto:voices@mgfinc.com" method="post" enctype="text/plain">
+        <h3>Contact / SMS Opt-In</h3>
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" autocomplete="name" required>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="phone" autocomplete="tel">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" required></textarea>
+        <div class="consent">
+          <input type="checkbox" id="sms-consent" name="sms_consent" value="yes">
+          <label for="sms-consent">I agree to receive customer care SMS messages from MGF Inc. (from (513) 306-4002). Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. Mobile opt-in data is never shared with third parties. See our <a href="/privacy-policy">Privacy Policy</a>.</label>
+        </div>
+        <button class="btn" type="submit">Send Inquiry</button>
+        <p class="note">Submitting opens your email app with your inquiry addressed to voices@mgfinc.com. SMS consent is optional and is not a condition of purchase or service.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>MGF Inc. · Voice Productions</h4>
+        <p>Documentary narration, voiceover, and short-form video series.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p><a href="tel:+15133064002">(513) 306-4002</a></p>
+        <p><a href="mailto:voices@mgfinc.com">voices@mgfinc.com</a></p>
+        <p><a href="mailto:support@mgfinc.com">support@mgfinc.com</a></p>
+        <p>1400 Production Dr, Burlington, KY 41005</p>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a class="pp-link" href="/privacy-policy">Privacy Policy &amp; SMS Terms</a>
+      </div>
+    </div>
+    <div class="copy">© 2026 MGF Inc. All rights reserved.</div>
+  </div>
+</footer>
+<script>
+document.getElementById('inquiry').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = e.target;
+  var body = 'Name: ' + f.name.value + '\nEmail: ' + f.email.value + '\nPhone: ' + f.phone.value +
+    '\nSMS consent: ' + (f.sms_consent.checked ? 'Yes' : 'No') + '\n\n' + f.message.value;
+  window.location.href = 'mailto:voices@mgfinc.com?subject=' + encodeURIComponent('Website inquiry from ' + f.name.value) + '&body=' + encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
