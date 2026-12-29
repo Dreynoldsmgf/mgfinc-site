@@ -68,6 +68,7 @@ NAV = """  <nav class="ribbon" id="site-ribbon" aria-label="Main">
           <li><a href="mailto:voices@mgfinc.com">voices@mgfinc.com</a></li>
           <li><a href="mailto:support@mgfinc.com">support@mgfinc.com</a></li>
           <li><a href="/#inquiry">Inquiry form</a></li>
+          <li><a href="/#contact">5630 Limaburg Road, Burlington, KY 41005</a></li>
         </ul>
       </div>
     </div>
@@ -87,7 +88,7 @@ FOOTER = """<footer class="site">
         <p><a href="tel:+15133064002">(513) 306-4002</a></p>
         <p><a href="mailto:voices@mgfinc.com">voices@mgfinc.com</a></p>
         <p><a href="mailto:support@mgfinc.com">support@mgfinc.com</a></p>
-        <p>1400 Production Dr, Burlington, KY 41005</p>
+        <p>5630 Limaburg Road, Burlington, KY 41005</p>
       </div>
       <div>
         <h4>Legal</h4>
