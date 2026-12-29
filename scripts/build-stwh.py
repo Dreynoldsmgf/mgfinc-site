@@ -56,6 +56,7 @@ NAV = """  <nav class="ribbon" id="site-ribbon" aria-label="Main">
         <ul class="nav-drop-menu" id="nav-about">
           <li><a href="/#about">About MGF Inc.</a></li>
           <li><a href="/#company-info">Company info</a></li>
+          <li><a href="/blog/">Blog</a></li>
         </ul>
       </div>
       <div class="nav-drop">
@@ -82,6 +83,7 @@ FOOTER = """<footer class="site">
         <p>Burlington, KY · Greater Cincinnati</p>
         <p><a href="/voice-productions/">Voice Productions and Media Marketing — A Division of MGF Inc.</a></p>
         <p><a href="/small-town-wild-history/">Small Town, Wild History</a></p>
+        <p><a href="/blog/">Blog</a></p>
       </div>
       <div>
         <h4>Contact</h4>

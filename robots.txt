@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mgfinc.com/sitemap.xml
