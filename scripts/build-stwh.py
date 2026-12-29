@@ -172,7 +172,7 @@ def render_cards(episodes: list[dict]) -> str:
             f"""      <article class="stwh-card">
         <a href="{href}"><img src="/small-town-wild-history/assets/thumbs_wide/{esc(ep['thumb'])}.jpg" alt="{esc(ep['title'])}" width="1280" height="720" loading="lazy"></a>
         <div class="stwh-card-body">
-          <p class="stwh-kicker">{esc(ep['town'])}, {esc(ep['state'])}</p>
+          <p class="stwh-kicker">{esc(ep.get('label') or '')} · {esc(ep['town'])}, {esc(ep['state'])}</p>
           <h3><a href="{href}">{esc(ep['title'])}</a></h3>
           <p>{esc(ep['description'])}</p>
           {platform_links(ep.get('links') or {})}
@@ -202,7 +202,7 @@ def render_coming(episodes: list[dict]) -> str:
             f"""      <article class="stwh-soon-card">
         <img src="/small-town-wild-history/assets/thumbs_wide/{esc(ep['thumb'])}.jpg" alt="" width="1280" height="720" loading="lazy">
         <div>
-          <strong>{esc(ep['town'])}, {esc(ep['state'])}</strong>
+          <strong>{esc(ep.get('label') or '')} · {esc(ep['town'])}, {esc(ep['state'])}</strong>
           <span>{esc(ep['title'])} · {esc(format_schedule(ep.get('scheduled') or ''))}</span>
         </div>
       </article>"""
