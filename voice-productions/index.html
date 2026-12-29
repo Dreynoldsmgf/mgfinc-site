@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Voice Productions — A Division of MGF Inc.</title>
-<meta name="description" content="Voice Productions, a division of MGF Inc., creates documentary narration, voiceover, short-form video series, and audio post-production in Burlington, KY.">
+<title>Voice Productions and Media Marketing — A Division of MGF Inc.</title>
+<meta name="description" content="Voice Productions and Media Marketing, a division of MGF Inc., creates documentary narration, voiceover, short-form video series, and audio post-production in Burlington, KY.">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -14,9 +14,20 @@
     <nav aria-label="Main">
       <a href="/#about">About</a>
       <a href="/#services">Services</a>
-      <a href="/#divisions">Divisions</a>
-      <a href="/voice-productions/" aria-current="page">Voice Productions</a>
-      <a href="/small-town-wild-history/">Small Town, Wild History</a>
+      <div class="nav-drop">
+        <div class="nav-drop-label">
+          <a href="/#divisions">Divisions</a>
+          <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="nav-divisions" aria-label="Show divisions menu">▾</button>
+        </div>
+        <ul class="nav-drop-menu" id="nav-divisions">
+          <li>
+            <a href="/voice-productions/" aria-current="page">Voice Productions and Media Marketing</a>
+            <ul>
+              <li><a href="/small-town-wild-history/">Small Town, Wild History</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
       <a href="/#contact">Contact</a>
       <a href="/privacy-policy">Privacy Policy</a>
     </nav>
@@ -26,9 +37,9 @@
 <section class="hero">
   <div class="wrap">
     <p class="eyebrow">A Division of MGF Inc.</p>
-    <h1>Voice Productions</h1>
-    <p class="division-of">Voice Productions — A Division of MGF Inc.</p>
-    <p class="lead">Voice Productions is the digital media and audio production division of MGF Inc., creating documentary narration, voiceover, and short-form video series.</p>
+    <h1>Voice Productions and Media Marketing</h1>
+    <p class="division-of">Voice Productions and Media Marketing — A Division of MGF Inc.</p>
+    <p class="lead">Voice Productions and Media Marketing is the digital media and audio production division of MGF Inc., creating documentary narration, voiceover, and short-form video series.</p>
     <a class="btn" href="#contact">Get in Touch</a>
     <a class="btn ghost" href="#services">Our Services</a>
   </div>
@@ -50,12 +61,12 @@
 <section id="shows">
   <div class="wrap">
     <h2>Shows</h2>
-    <p class="sub">Original series from Voice Productions.</p>
+    <p class="sub">Original series from Voice Productions and Media Marketing.</p>
     <div class="division">
       <div>
-        <p class="eyebrow dark">A Voice Productions series</p>
+        <p class="eyebrow dark">A Voice Productions and Media Marketing series</p>
         <h3>Small Town, Wild History</h3>
-        <p>Unbelievable true stories from America's smallest towns, told in about two minutes. A faceless documentary channel and spin-off show from Voice Productions.</p>
+        <p>Unbelievable true stories from America's smallest towns, told in about two minutes. A faceless documentary channel and spin-off show from Voice Productions and Media Marketing.</p>
         <a class="btn" href="/small-town-wild-history/">Watch the show</a>
       </div>
       <ul class="divlist">
@@ -71,13 +82,13 @@
 <section id="about">
   <div class="wrap two">
     <div>
-      <h2>About Voice Productions</h2>
-      <p class="sub">Voice Productions is a division of MGF Inc., based in Burlington, Kentucky, in the Greater Cincinnati area. We bring MGF Inc.'s straightforward, reliable production standards to every project: clear communication, dependable schedules, and finished work that meets spec.</p>
+      <h2>About Voice Productions and Media Marketing</h2>
+      <p class="sub">Voice Productions and Media Marketing is a division of MGF Inc., based in Burlington, Kentucky, in the Greater Cincinnati area. We bring MGF Inc.'s straightforward, reliable production standards to every project: clear communication, dependable schedules, and finished work that meets spec.</p>
       <p>Whether it is a single narration track or an ongoing short-form series, we focus on quality, consistency, and follow-through.</p>
       <p><a href="/">← Back to MGF Inc.</a></p>
     </div>
     <div class="facts">
-      <h3>Voice Productions<br>A Division of MGF Inc.</h3>
+      <h3>Voice Productions and Media Marketing<br>A Division of MGF Inc.</h3>
       <p>1400 Production Dr<br>Burlington, KY 41005</p>
       <p><a href="tel:+15133064002">(513) 306-4002</a></p>
       <p><a href="mailto:voices@mgfinc.com">voices@mgfinc.com</a></p>
@@ -92,7 +103,7 @@
     <div class="contact-grid">
       <ul class="clist">
         <li><strong>Phone</strong><a href="tel:+15133064002">(513) 306-4002</a></li>
-        <li><strong>Voice Productions</strong><a href="mailto:voices@mgfinc.com">voices@mgfinc.com</a></li>
+        <li><strong>Voice Productions and Media Marketing</strong><a href="mailto:voices@mgfinc.com">voices@mgfinc.com</a></li>
         <li><strong>Customer Support</strong><a href="mailto:support@mgfinc.com">support@mgfinc.com</a></li>
         <li><strong>Address</strong>1400 Production Dr, Burlington, KY 41005</li>
       </ul>
@@ -123,7 +134,7 @@
       <div>
         <h4>MGF Inc.</h4>
         <p>Burlington, KY · Greater Cincinnati</p>
-        <p><a href="/voice-productions/">Voice Productions — A Division of MGF Inc.</a></p>
+        <p><a href="/voice-productions/">Voice Productions and Media Marketing — A Division of MGF Inc.</a></p>
         <p><a href="/small-town-wild-history/">Small Town, Wild History</a></p>
       </div>
       <div>
@@ -141,6 +152,7 @@
     <div class="copy">© 2026 MGF Inc. All rights reserved.</div>
   </div>
 </footer>
+<script src="/nav.js"></script>
 <script>
 document.getElementById('inquiry').addEventListener('submit', function (e) {
   e.preventDefault();

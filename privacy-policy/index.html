@@ -14,9 +14,20 @@
     <nav aria-label="Main">
       <a href="/#about">About</a>
       <a href="/#services">Services</a>
-      <a href="/#divisions">Divisions</a>
-      <a href="/voice-productions/">Voice Productions</a>
-      <a href="/small-town-wild-history/">Small Town, Wild History</a>
+      <div class="nav-drop">
+        <div class="nav-drop-label">
+          <a href="/#divisions">Divisions</a>
+          <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="nav-divisions" aria-label="Show divisions menu">▾</button>
+        </div>
+        <ul class="nav-drop-menu" id="nav-divisions">
+          <li>
+            <a href="/voice-productions/">Voice Productions and Media Marketing</a>
+            <ul>
+              <li><a href="/small-town-wild-history/">Small Town, Wild History</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
       <a href="/#contact">Contact</a>
       <a href="/privacy-policy" aria-current="page">Privacy Policy</a>
     </nav>
@@ -62,7 +73,7 @@ Messaging Program Terms and Conditions
       <div>
         <h4>MGF Inc.</h4>
         <p>Burlington, KY · Greater Cincinnati</p>
-        <p><a href="/voice-productions/">Voice Productions — A Division of MGF Inc.</a></p>
+        <p><a href="/voice-productions/">Voice Productions and Media Marketing — A Division of MGF Inc.</a></p>
         <p><a href="/small-town-wild-history/">Small Town, Wild History</a></p>
       </div>
       <div>
@@ -80,5 +91,6 @@ Messaging Program Terms and Conditions
     <div class="copy">© 2026 MGF Inc. All rights reserved.</div>
   </div>
 </footer>
+<script src="/nav.js"></script>
 </body>
 </html>

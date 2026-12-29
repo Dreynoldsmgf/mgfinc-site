@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Small Town, Wild History · Voice Productions, a Division of MGF Inc.</title>
-<meta name="description" content="Unbelievable true stories from America's smallest towns, told in about two minutes. A faceless documentary series from Voice Productions, a division of MGF Inc.">
+<title>Small Town, Wild History · Voice Productions and Media Marketing, a Division of MGF Inc.</title>
+<meta name="description" content="Unbelievable true stories from America's smallest towns, told in about two minutes. A faceless documentary series from Voice Productions and Media Marketing, a division of MGF Inc.">
 <link rel="canonical" href="https://mgfinc.com/small-town-wild-history/">
 <link rel="icon" href="/small-town-wild-history/assets/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="/small-town-wild-history/assets/avatar-512.png">
@@ -22,9 +22,20 @@
     <nav aria-label="Main">
       <a href="/#about">About</a>
       <a href="/#services">Services</a>
-      <a href="/#divisions">Divisions</a>
-      <a href="/voice-productions/">Voice Productions</a>
-      <a href="/small-town-wild-history/" aria-current="page">Small Town, Wild History</a>
+      <div class="nav-drop">
+        <div class="nav-drop-label">
+          <a href="/#divisions">Divisions</a>
+          <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="nav-divisions" aria-label="Show divisions menu">▾</button>
+        </div>
+        <ul class="nav-drop-menu" id="nav-divisions">
+          <li>
+            <a href="/voice-productions/">Voice Productions and Media Marketing</a>
+            <ul>
+              <li><a href="/small-town-wild-history/" aria-current="page">Small Town, Wild History</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
       <a href="/#contact">Contact</a>
       <a href="/privacy-policy">Privacy Policy</a>
     </nav>
@@ -42,7 +53,7 @@
   </div>
   <div class="wrap stwh-hero-copy">
     <img class="stwh-avatar" src="/small-town-wild-history/assets/avatar-512.png" alt="" width="72" height="72">
-    <p class="eyebrow">A Voice Productions series · A Division of MGF Inc.</p>
+    <p class="eyebrow">A Voice Productions and Media Marketing series · A Division of MGF Inc.</p>
     <h1>Small Town, Wild History</h1>
     <p class="lead">Unbelievable true stories from America's smallest towns, told in about two minutes.</p>
     <div class="stwh-follow" id="follow">
@@ -57,8 +68,8 @@
   <div class="wrap two">
     <div>
       <h2>About the show</h2>
-      <p class="sub">Meat falling from a clear Kentucky sky. A West Virginia town that asked the Soviet Union for a bridge. A logging town in the Cascades that turned itself into Bavaria. Small Town, Wild History digs up the forgotten history, strange stunts and wild local lore of real American small towns, fact-checks every detail against real sources, and tells each story in a short documentary you can watch in two minutes. A production of MGF Inc. Voice Productions.</p>
-      <p><a href="/voice-productions/">← Voice Productions</a></p>
+      <p class="sub">Meat falling from a clear Kentucky sky. A West Virginia town that asked the Soviet Union for a bridge. A logging town in the Cascades that turned itself into Bavaria. Small Town, Wild History digs up the forgotten history, strange stunts and wild local lore of real American small towns, fact-checks every detail against real sources, and tells each story in a short documentary you can watch in two minutes. A production of MGF Inc. Voice Productions and Media Marketing.</p>
+      <p><a href="/voice-productions/">← Voice Productions and Media Marketing</a></p>
     </div>
     <div class="facts">
       <h3>Follow the show</h3>
@@ -245,7 +256,7 @@
       <div>
         <h4>MGF Inc.</h4>
         <p>Burlington, KY · Greater Cincinnati</p>
-        <p><a href="/voice-productions/">Voice Productions — A Division of MGF Inc.</a></p>
+        <p><a href="/voice-productions/">Voice Productions and Media Marketing — A Division of MGF Inc.</a></p>
         <p><a href="/small-town-wild-history/">Small Town, Wild History</a></p>
       </div>
       <div>
@@ -263,6 +274,7 @@
     <div class="copy">© 2026 MGF Inc. All rights reserved.</div>
   </div>
 </footer>
+<script src="/nav.js"></script>
 <script src="/small-town-wild-history/stwh.js"></script>
 </body>
 </html>

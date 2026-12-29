@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MGF Inc. · IT Contract Consulting, Executive Search &amp; Fulfillment</title>
-<meta name="description" content="MGF Inc. is a corporate brand of IT-centric businesses in Burlington, Kentucky: IT contract consulting, executive search, and executive fulfillment. Voice Productions is a division of MGF Inc.">
+<meta name="description" content="MGF Inc. is a corporate brand of IT-centric businesses in Burlington, Kentucky: IT contract consulting, executive search, and executive fulfillment. Voice Productions and Media Marketing is a division of MGF Inc.">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -14,9 +14,20 @@
     <nav aria-label="Main">
       <a href="/#about">About</a>
       <a href="/#services">Services</a>
-      <a href="/#divisions">Divisions</a>
-      <a href="/voice-productions/">Voice Productions</a>
-      <a href="/small-town-wild-history/">Small Town, Wild History</a>
+      <div class="nav-drop">
+        <div class="nav-drop-label">
+          <a href="/#divisions">Divisions</a>
+          <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="nav-divisions" aria-label="Show divisions menu">▾</button>
+        </div>
+        <ul class="nav-drop-menu" id="nav-divisions">
+          <li>
+            <a href="/voice-productions/">Voice Productions and Media Marketing</a>
+            <ul>
+              <li><a href="/small-town-wild-history/">Small Town, Wild History</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
       <a href="/#contact">Contact</a>
       <a href="/privacy-policy">Privacy Policy</a>
     </nav>
@@ -50,7 +61,7 @@
     <div>
       <h2>About MGF Inc.</h2>
       <p class="sub">MGF Inc. is a corporate brand of IT-centric businesses, rooted in Burlington, Kentucky, in the Greater Cincinnati area. We hold every part of the company to the same straightforward, reliable standards: clear communication, dependable schedules, and work that meets spec.</p>
-      <p>Voice Productions, our digital media and audio production division, carries those standards into documentary narration, voiceover, and short-form video series.</p>
+      <p>Voice Productions and Media Marketing, our digital media and audio production division, carries those standards into documentary narration, voiceover, and short-form video series.</p>
     </div>
     <div class="facts">
       <h3>Burlington, KY · Greater Cincinnati</h3>
@@ -68,10 +79,10 @@
     <div class="division">
       <div>
         <p class="eyebrow dark">A Division of MGF Inc.</p>
-        <h3>Voice Productions — A Division of MGF Inc.</h3>
-        <p>Voice Productions is the digital media and audio production division of MGF Inc., creating documentary narration, voiceover, and short-form video series.</p>
+        <h3>Voice Productions and Media Marketing — A Division of MGF Inc.</h3>
+        <p>Voice Productions and Media Marketing is the digital media and audio production division of MGF Inc., creating documentary narration, voiceover, and short-form video series.</p>
         <div class="division-actions">
-          <a class="btn" href="/voice-productions/">Visit Voice Productions</a>
+          <a class="btn" href="/voice-productions/">Visit Voice Productions and Media Marketing</a>
           <a class="btn ghost" href="/small-town-wild-history/">Small Town, Wild History</a>
         </div>
       </div>
@@ -92,7 +103,7 @@
     <div class="contact-grid">
       <ul class="clist">
         <li><strong>Phone</strong><a href="tel:+15133064002">(513) 306-4002</a></li>
-        <li><strong>Voice Productions</strong><a href="mailto:voices@mgfinc.com">voices@mgfinc.com</a></li>
+        <li><strong>Voice Productions and Media Marketing</strong><a href="mailto:voices@mgfinc.com">voices@mgfinc.com</a></li>
         <li><strong>Customer Support</strong><a href="mailto:support@mgfinc.com">support@mgfinc.com</a></li>
         <li><strong>Address</strong>1400 Production Dr, Burlington, KY 41005</li>
       </ul>
@@ -123,7 +134,7 @@
       <div>
         <h4>MGF Inc.</h4>
         <p>Burlington, KY · Greater Cincinnati</p>
-        <p><a href="/voice-productions/">Voice Productions — A Division of MGF Inc.</a></p>
+        <p><a href="/voice-productions/">Voice Productions and Media Marketing — A Division of MGF Inc.</a></p>
         <p><a href="/small-town-wild-history/">Small Town, Wild History</a></p>
       </div>
       <div>
@@ -141,6 +152,7 @@
     <div class="copy">© 2026 MGF Inc. All rights reserved.</div>
   </div>
 </footer>
+<script src="/nav.js"></script>
 <script>
 document.getElementById('inquiry').addEventListener('submit', function (e) {
   e.preventDefault();
