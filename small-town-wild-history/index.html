@@ -17,11 +17,14 @@
 </head>
 <body class="stwh">
 <header class="site">
-  <div class="wrap">
-    <a class="brand" href="/">MGF Inc.</a>
-    <nav aria-label="Main">
-      <a href="/#about">About</a>
-      <a href="/#services">Services</a>
+  <div class="brand-row">
+    <div class="wrap">
+      <a class="brand" href="/">MGF Inc.</a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-ribbon">Menu</button>
+    </div>
+  </div>
+  <nav class="ribbon" id="site-ribbon" aria-label="Main">
+    <div class="wrap ribbon-inner">
       <div class="nav-drop">
         <div class="nav-drop-label">
           <a href="/#divisions">Divisions</a>
@@ -36,10 +39,41 @@
           </li>
         </ul>
       </div>
-      <a href="/#contact">Contact</a>
-      <a href="/privacy-policy">Privacy Policy</a>
-    </nav>
-  </div>
+      <div class="nav-drop">
+        <div class="nav-drop-label">
+          <a href="/#services">Services</a>
+          <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="nav-services" aria-label="Show services menu">▾</button>
+        </div>
+        <ul class="nav-drop-menu" id="nav-services">
+          <li><a href="/#it-contract-consulting">IT Contract Consulting</a></li>
+          <li><a href="/#executive-search">Executive Search</a></li>
+          <li><a href="/#executive-fulfillment">Executive Fulfillment</a></li>
+        </ul>
+      </div>
+      <div class="nav-drop">
+        <div class="nav-drop-label">
+          <a href="/#about">About</a>
+          <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="nav-about" aria-label="Show about menu">▾</button>
+        </div>
+        <ul class="nav-drop-menu" id="nav-about">
+          <li><a href="/#about">About MGF Inc.</a></li>
+          <li><a href="/#company-info">Company info</a></li>
+        </ul>
+      </div>
+      <div class="nav-drop">
+        <div class="nav-drop-label">
+          <a href="/#contact">Contact</a>
+          <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="nav-contact" aria-label="Show contact menu">▾</button>
+        </div>
+        <ul class="nav-drop-menu" id="nav-contact">
+          <li><a href="tel:+15133064002">(513) 306-4002</a></li>
+          <li><a href="mailto:voices@mgfinc.com">voices@mgfinc.com</a></li>
+          <li><a href="mailto:support@mgfinc.com">support@mgfinc.com</a></li>
+          <li><a href="/#inquiry">Inquiry form</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 </header>
 <main>
 <section class="stwh-hero">
