@@ -1,7 +1,7 @@
 body.stwh{background:#f4efe4}
 .stwh-hero{background:#1b2a24;color:#fff;padding:0}
-.stwh-hero-media{background:#1b2a24;overflow:hidden;max-width:1120px;margin:0 auto}
-.stwh-hero-media picture,.stwh-hero-media img,.stwh-hero-media video{display:block;width:100%;height:auto}
+.stwh-hero-media{background:#1b2a24;overflow:hidden;max-width:1120px;margin:0 auto;aspect-ratio:12/5}
+.stwh-hero-media picture,.stwh-hero-media img,.stwh-hero-media video{display:block;width:100%;height:100%;object-fit:cover}
 .stwh-hero-media video{display:none;background:#1b2a24}
 .stwh-hero-media.has-video picture{display:none}
 .stwh-hero-media.has-video video{display:block}

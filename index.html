@@ -3,28 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MGF Inc. · IT Contract Consulting, Executive Search &amp; Fulfillment</title>
-<meta name="description" content="MGF Inc. is a corporate brand of IT-centric businesses in Burlington, Kentucky: IT contract consulting, executive search, and executive fulfillment. Voice Productions and Media Marketing is a division of MGF Inc.">
+<title>IT Contract Consulting in Northern Kentucky | MGF Inc.</title>
+<meta name="description" content="MGF Inc. provides IT contract consulting, executive search, and executive fulfillment for businesses in Northern Kentucky and Cincinnati.">
+<link rel="canonical" href="https://mgfinc.com/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/styles.css">
+<meta property="og:title" content="IT Contract Consulting in Northern Kentucky | MGF Inc.">
+<meta property="og:description" content="MGF Inc. provides IT contract consulting, executive search, and executive fulfillment for businesses in Northern Kentucky and Cincinnati.">
+<meta property="og:url" content="https://mgfinc.com/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mgfinc.com/assets/og-default.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IT Contract Consulting in Northern Kentucky | MGF Inc.">
+<meta name="twitter:description" content="MGF Inc. provides IT contract consulting, executive search, and executive fulfillment for businesses in Northern Kentucky and Cincinnati.">
+<meta name="twitter:image" content="https://mgfinc.com/assets/og-default.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "MGF Inc.",
-  "url": "https://mgfinc.com/",
-  "telephone": "+1-513-306-4002",
-  "email": "support@mgfinc.com",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "5630 Limaburg Road",
-    "addressLocality": "Burlington",
-    "addressRegion": "KY",
-    "postalCode": "41005",
-    "addressCountry": "US"
-  }
+  "@graph": [
+    {
+      "@type": ["ProfessionalService", "Organization"],
+      "@id": "https://mgfinc.com/#organization",
+      "name": "MGF Inc.",
+      "url": "https://mgfinc.com/",
+      "logo": "https://mgfinc.com/assets/mgf-logo.png",
+      "image": "https://mgfinc.com/assets/og-default.jpg",
+      "telephone": "+1-513-306-4002",
+      "email": "support@mgfinc.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "5630 Limaburg Road",
+        "addressLocality": "Burlington",
+        "addressRegion": "KY",
+        "postalCode": "41005",
+        "addressCountry": "US"
+      },
+      "areaServed": ["Northern Kentucky", "Cincinnati"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mgfinc.com/#website",
+      "name": "MGF Inc.",
+      "url": "https://mgfinc.com/",
+      "publisher": {"@id": "https://mgfinc.com/#organization"}
+    }
+  ]
 }
 </script>
-
 </head>
 <body>
 <header class="site">
@@ -104,9 +131,9 @@
     <h2>Core Offerings</h2>
     <p class="sub">MGF Inc.'s core services for IT-centric businesses.</p>
     <div class="cards three">
-      <div class="card" id="it-contract-consulting"><div class="num">01</div><h3>IT Contract Consulting</h3><p>Contract consulting for IT, bringing experienced expertise to your projects and technology needs.</p></div>
-      <div class="card" id="executive-search"><div class="num">02</div><h3>Executive Search</h3><p>Executive search services from MGF Inc.</p></div>
-      <div class="card" id="executive-fulfillment"><div class="num">03</div><h3>Executive Fulfillment</h3><p>Executive fulfillment services from MGF Inc.</p></div>
+      <div class="card" id="it-contract-consulting"><div class="num">01</div><h3>IT Contract Consulting</h3><p>IT contract consulting for businesses in Northern Kentucky and Cincinnati.</p></div>
+      <div class="card" id="executive-search"><div class="num">02</div><h3>Executive Search</h3><p>Executive search for companies in Cincinnati and Northern Kentucky.</p></div>
+      <div class="card" id="executive-fulfillment"><div class="num">03</div><h3>Executive Fulfillment</h3><p>Executive fulfillment services from MGF Inc. in Burlington, Kentucky.</p></div>
     </div>
   </div>
 </section>
@@ -208,7 +235,7 @@
     <div class="copy">© 2026 MGF Inc. All rights reserved.</div>
   </div>
 </footer>
-<script src="/nav.js"></script>
+<script src="/nav.js" defer></script>
 <script>
 document.getElementById('inquiry').addEventListener('submit', function (e) {
   e.preventDefault();

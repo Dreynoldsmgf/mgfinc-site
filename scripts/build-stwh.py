@@ -173,7 +173,7 @@ def render_cards(episodes: list[dict]) -> str:
         href = f"/small-town-wild-history/{esc(ep['slug'])}/"
         cards.append(
             f"""      <article class="stwh-card">
-        <a href="{href}"><img src="/small-town-wild-history/assets/thumbs_wide/{esc(ep['thumb'])}.jpg" alt="{esc(ep['title'])}" width="1280" height="720" loading="lazy"></a>
+        <a href="{href}"><picture><source srcset="/small-town-wild-history/assets/thumbs_wide/{esc(ep['thumb'])}.webp" type="image/webp"><img src="/small-town-wild-history/assets/thumbs_wide/{esc(ep['thumb'])}.jpg" alt="{esc(ep['title'])}" width="1280" height="720" loading="lazy"></picture></a>
         <div class="stwh-card-body">
           <p class="stwh-kicker">{esc(ep.get('label') or '')} · {esc(ep['town'])}, {esc(ep['state'])}</p>
           <h3><a href="{href}">{esc(ep['title'])}</a></h3>
@@ -203,7 +203,7 @@ def render_coming(episodes: list[dict]) -> str:
     for ep in upcoming:
         cards.append(
             f"""      <article class="stwh-soon-card">
-        <img src="/small-town-wild-history/assets/thumbs_wide/{esc(ep['thumb'])}.jpg" alt="" width="1280" height="720" loading="lazy">
+        <picture><source srcset="/small-town-wild-history/assets/thumbs_wide/{esc(ep['thumb'])}.webp" type="image/webp"><img src="/small-town-wild-history/assets/thumbs_wide/{esc(ep['thumb'])}.jpg" alt="{esc(ep['title'])} thumbnail" width="1280" height="720" loading="lazy"></picture>
         <div>
           <strong>{esc(ep.get('label') or '')} · {esc(ep['town'])}, {esc(ep['state'])}</strong>
           <span>{esc(ep['title'])} · {esc(format_schedule(ep.get('scheduled') or ''))}</span>
@@ -241,6 +241,22 @@ def render_episode_page(ep: dict) -> str:
 <meta property="og:description" content="{esc(ep['description'])}">
 <meta property="og:image" content="https://mgfinc.com/small-town-wild-history/assets/thumbs_wide/{esc(ep['thumb'])}.jpg">
 <meta property="og:url" content="{esc(page_url)}">
+<meta property="og:type" content="video.other">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(ep['description'])}">
+<meta name="twitter:image" content="https://mgfinc.com/small-town-wild-history/assets/thumbs_wide/{esc(ep['thumb'])}.jpg">
+<script type="application/ld+json">
+{{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mgfinc.com/"}},
+    {{"@type": "ListItem", "position": 2, "name": "Small Town, Wild History", "item": "https://mgfinc.com/small-town-wild-history/"}},
+    {{"@type": "ListItem", "position": 3, "name": "{esc(title)}", "item": "{esc(page_url)}"}}
+  ]
+}}
+</script>
 </head>
 <body class="stwh">
 <header class="site">
@@ -258,7 +274,7 @@ def render_episode_page(ep: dict) -> str:
     <a class="stwh-back" href="/small-town-wild-history/">← All episodes</a>
     <div class="stwh-episode-grid">
       <div class="stwh-episode-art">
-        <img src="/small-town-wild-history/assets/thumbs/{esc(ep['thumb'])}.jpg" alt="{esc(title)}" width="720" height="1280">
+        <img src="/small-town-wild-history/assets/thumbs/{esc(ep['thumb'])}.jpg" alt="{esc(title)}" width="720" height="1280" loading="lazy">
       </div>
       <div>
         <p class="eyebrow dark">{esc(ep.get('label') or 'Episode')} · {esc(ep['town'])}, {esc(ep['stateName'])}</p>
@@ -279,7 +295,7 @@ def render_episode_page(ep: dict) -> str:
 </section>
 </main>
 {FOOTER}
-<script src="/nav.js"></script>
+<script src="/nav.js" defer></script>
 </body>
 </html>
 """

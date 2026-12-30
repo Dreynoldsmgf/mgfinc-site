@@ -161,6 +161,16 @@ def parse_post(path: Path) -> dict:
     meta["excerpt"] = meta.get("excerpt") or meta["description"]
     meta["author"] = meta.get("author") or DEFAULT_AUTHOR
     meta["author_title"] = meta.get("author_title") or DEFAULT_AUTHOR_TITLE
+    meta["updated"] = meta.get("updated") or meta["date"]
+    date.fromisoformat(meta["updated"])
+    meta["seo_title"] = meta.get("seo_title") or meta["title"]
+    title_len = len(meta["seo_title"])
+    desc_len = len(meta["description"])
+    if title_len < 50 or title_len > 60:
+        raise SystemExit(f"{path} seo_title/title must be 50-60 characters, got {title_len}: {meta['seo_title']}")
+    if desc_len < 140 or desc_len > 160:
+        raise SystemExit(f"{path} description must be 140-160 characters, got {desc_len}")
+    meta["image"] = meta.get("image") or f"{SITE}/assets/og-default.jpg"
     meta["body"] = body.strip() + "\n"
     meta["source"] = path.name
     return meta
@@ -197,9 +207,30 @@ def render_markdown(body: str) -> str:
                 i += 1
             blocks.append("<ul>" + "".join(items) + "</ul>")
             continue
+        if re.match(r"\d+\. ", line):
+            items = []
+            while i < len(lines) and re.match(r"\d+\. ", lines[i]):
+                items.append(f"<li>{inline(re.sub(r'^\d+\. ', '', lines[i]))}</li>")
+                i += 1
+            blocks.append("<ol>" + "".join(items) + "</ol>")
+            continue
+        image = re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)", line.strip())
+        if image:
+            alt, src = image.group(1).strip(), image.group(2).strip()
+            if not alt:
+                raise SystemExit(f"Image {src} is missing alt text")
+            blocks.append(
+                f'<img src="{esc(src)}" alt="{esc(alt)}" loading="lazy" decoding="async">'
+            )
+            i += 1
+            continue
+        if line.startswith("**") and line.endswith("**") and line.count("**") == 2:
+            blocks.append(f"<h3>{inline(line[2:-2])}</h3>")
+            i += 1
+            continue
         para = [line]
         i += 1
-        while i < len(lines) and lines[i].strip() and not lines[i].startswith(("#", "- ")):
+        while i < len(lines) and lines[i].strip() and not lines[i].startswith(("#", "- ", "**")) and not re.match(r"\d+\. ", lines[i]):
             para.append(lines[i])
             i += 1
         blocks.append(f"<p>{inline(' '.join(para))}</p>")
@@ -222,6 +253,9 @@ def page_shell(title: str, description: str, canonical: str, extra_head: str, ma
 <meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{esc(canonical)}">
 <link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 {extra_head}
 </head>
 <body>
@@ -230,7 +264,7 @@ def page_shell(title: str, description: str, canonical: str, extra_head: str, ma
 {main}
 </main>
 {FOOTER}
-<script src="/nav.js"></script>
+<script src="/nav.js" defer></script>
 </body>
 </html>
 """
@@ -262,13 +296,21 @@ def render_index(posts: list[dict]) -> str:
     </div>
   </div>
 </section>"""
-    extra = """<meta property="og:title" content="Blog · MGF Inc.">
-<meta property="og:description" content="Practical notes from MGF Inc. on IT contract consulting, hiring, and related work.">
+    title = "MGF Inc. Blog: IT Consulting Notes for Local Firms"
+    description = "Practical notes from MGF Inc. on IT contract consulting, hiring, and infrastructure for businesses in Northern Kentucky and Cincinnati today."
+    extra = f"""<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="https://mgfinc.com/blog/">
-<meta property="og:type" content="website">"""
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mgfinc.com/assets/og-default.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(description)}">
+<meta name="twitter:image" content="https://mgfinc.com/assets/og-default.jpg">
+<link rel="alternate" type="application/rss+xml" title="MGF Inc. Blog" href="https://mgfinc.com/blog/feed.xml">"""
     return page_shell(
-        "Blog · MGF Inc.",
-        "Practical notes from MGF Inc. on IT contract consulting, hiring, and related work.",
+        title,
+        description,
         f"{SITE}/blog/",
         extra,
         main,
@@ -276,15 +318,46 @@ def render_index(posts: list[dict]) -> str:
     )
 
 
-def render_post(post: dict) -> str:
+def faq_entities(body: str) -> list[dict]:
+    if "## Frequently asked questions" not in body:
+        return []
+    section = body.split("## Frequently asked questions", 1)[1]
+    section = section.split("\n## ", 1)[0]
+    entities = []
+    question = None
+    answer_lines = []
+    for line in section.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("**") and stripped.endswith("**"):
+            if question and answer_lines:
+                entities.append((question, " ".join(answer_lines)))
+            question = stripped[2:-2]
+            answer_lines = []
+        elif stripped and question:
+            answer_lines.append(stripped)
+    if question and answer_lines:
+        entities.append((question, " ".join(answer_lines)))
+    return [
+        {
+            "@type": "Question",
+            "name": q,
+            "acceptedAnswer": {"@type": "Answer", "text": a},
+        }
+        for q, a in entities
+    ]
+
+
+def render_post(post: dict, posts: list[dict]) -> str:
     canonical = f"{SITE}/blog/{post['slug']}/"
     article = {
         "@context": "https://schema.org",
-        "@type": "Article",
+        "@type": "BlogPosting",
         "headline": post["title"],
         "description": post["description"],
         "datePublished": post["date"],
+        "dateModified": post["updated"],
         "keywords": post["keywords"],
+        "image": post["image"],
         "mainEntityOfPage": canonical,
         "author": {
             "@type": "Person",
@@ -296,27 +369,62 @@ def render_post(post: dict) -> str:
             "@type": "Organization",
             "name": "MGF Inc.",
             "url": SITE + "/",
+            "logo": {"@type": "ImageObject", "url": SITE + "/assets/mgf-logo.png"},
             "address": {"@type": "PostalAddress", **ADDRESS},
         },
     }
+    crumbs = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE + "/blog/"},
+            {"@type": "ListItem", "position": 3, "name": post["title"], "item": canonical},
+        ],
+    }
+    schemas = [article, crumbs]
+    faqs = faq_entities(post["body"])
+    if faqs:
+        schemas.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs})
     extra = f"""<meta name="author" content="{esc(post['author'])}">
 <meta name="keywords" content="{esc(post['keywords'])}">
-<meta property="og:title" content="{esc(post['title'])}">
+<meta property="og:title" content="{esc(post['seo_title'])}">
 <meta property="og:description" content="{esc(post['description'])}">
 <meta property="og:url" content="{esc(canonical)}">
 <meta property="og:type" content="article">
+<meta property="og:image" content="{esc(post['image'])}">
 <meta property="article:published_time" content="{esc(post['date'])}">
+<meta property="article:modified_time" content="{esc(post['updated'])}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(post['seo_title'])}">
+<meta name="twitter:description" content="{esc(post['description'])}">
+<meta name="twitter:image" content="{esc(post['image'])}">
 <script type="application/ld+json">
-{json.dumps(article, indent=2)}
+{json.dumps(schemas, indent=2)}
 </script>"""
     body = render_markdown(post["body"])
+    related = [other for other in posts if other["slug"] != post["slug"]][:3]
+    related_html = ""
+    if related:
+        items = "\n".join(
+            f'        <li><a href="/blog/{esc(other["slug"])}/">{esc(other["title"])}</a></li>'
+            for other in related
+        )
+        related_html = f"""      <nav class="blog-related" aria-label="Related posts">
+        <h2>Related posts</h2>
+        <ul>
+{items}
+        </ul>
+      </nav>"""
     main = f"""<section>
   <div class="wrap">
     <article class="blog-post">
-      <p class="blog-meta"><a href="/blog/">Blog</a> · {esc(format_date(post['date']))} · {esc(post['category'])}</p>
+      <p class="crumbs"><a href="/">Home</a> · <a href="/blog/">Blog</a></p>
+      <p class="blog-meta">{esc(format_date(post['date']))} · {esc(post['category'])}</p>
       <h1>{esc(post['title'])}</h1>
       <p class="blog-byline">By {esc(post['author'])}, {esc(post['author_title'])}</p>
       {body}
+{related_html}
       <div class="blog-cta">
         <p>Questions about a project or a hire? Tell us what you need and we will follow up.</p>
         <a class="btn" href="/#contact">Contact MGF Inc.</a>
@@ -325,7 +433,7 @@ def render_post(post: dict) -> str:
   </div>
 </section>"""
     return page_shell(
-        f"{post['title']} · MGF Inc.",
+        post["seo_title"],
         post["description"],
         canonical,
         extra,
@@ -335,16 +443,44 @@ def render_post(post: dict) -> str:
 
 
 def write_sitemap(posts: list[dict]) -> None:
-    urls = list(STATIC_PAGES)
-    urls.extend(f"/blog/{post['slug']}/" for post in posts)
+    latest = max((post["updated"] for post in posts), default="2026-12-30")
+    entries = [(path, latest if path.startswith("/blog") else "2026-12-30") for path in STATIC_PAGES]
+    entries.extend((f"/blog/{post['slug']}/", post["updated"]) for post in posts)
     items = "\n".join(
-        f"  <url><loc>{SITE}{path}</loc></url>" for path in urls
+        f"  <url><loc>{SITE}{path}</loc><lastmod>{modified}</lastmod></url>"
+        for path, modified in entries
     )
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         f"{items}\n"
         "</urlset>\n",
+        encoding="utf-8",
+    )
+
+
+def write_feed(posts: list[dict]) -> None:
+    items = []
+    for post in posts:
+        url = f"{SITE}/blog/{post['slug']}/"
+        items.append(
+            "    <item>"
+            f"<title>{esc(post['title'])}</title>"
+            f"<link>{url}</link>"
+            f"<guid>{url}</guid>"
+            f"<pubDate>{post['date']}</pubDate>"
+            f"<description>{esc(post['description'])}</description>"
+            f"<author>{esc(post['author'])}</author>"
+            "</item>"
+        )
+    (BLOG_DIR / "feed.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0"><channel>\n'
+        "    <title>MGF Inc. Blog</title>\n"
+        f"    <link>{SITE}/blog/</link>\n"
+        "    <description>Practical notes from MGF Inc.</description>\n"
+        + "\n".join(items)
+        + "\n</channel></rss>\n",
         encoding="utf-8",
     )
 
@@ -363,7 +499,7 @@ def main() -> None:
     for post in posts:
         dest = BLOG_DIR / post["slug"]
         dest.mkdir(parents=True, exist_ok=True)
-        (dest / "index.html").write_text(render_post(post), encoding="utf-8")
+        (dest / "index.html").write_text(render_post(post, posts), encoding="utf-8")
         keep.add(post["slug"])
 
     for child in BLOG_DIR.iterdir():
@@ -374,11 +510,12 @@ def main() -> None:
             child.rmdir()
 
     write_sitemap(posts)
+    write_feed(posts)
     (ROOT / "robots.txt").write_text(
         "User-agent: *\nAllow: /\nSitemap: https://mgfinc.com/sitemap.xml\n",
         encoding="utf-8",
     )
-    print(f"Wrote blog index, {len(posts)} post(s), sitemap.xml, and robots.txt.")
+    print(f"Wrote blog index, {len(posts)} post(s), feed.xml, sitemap.xml, and robots.txt.")
 
 
 if __name__ == "__main__":
