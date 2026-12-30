@@ -6,6 +6,8 @@ category: IT Contract Consulting
 description: A practical comparison of IT contract consulting and full-time hiring for Northern Kentucky and Cincinnati businesses, including when each option fits and what to decide before you start.
 keywords: IT contract consulting, full-time IT hire, Cincinnati, Northern Kentucky, executive search, Burlington KY
 excerpt: Contract consulting and a full-time hire solve different problems. Here is a plain comparison for businesses in Northern Kentucky and Cincinnati.
+author: Brandie Reynolds
+author_title: CIO, MGF Inc. Consulting
 ---
 
 Businesses in Northern Kentucky and Cincinnati often reach the same point: the work that needs doing has outgrown the people available to do it. A system needs attention, a project has a deadline, or a role has been open long enough that the gap is affecting the rest of the team. At that point the choice is usually framed as contract help or a full-time hire.

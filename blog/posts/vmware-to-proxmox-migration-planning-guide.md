@@ -6,6 +6,8 @@ category: IT Infrastructure
 description: A plain, step-by-step guide to planning a VMware to Proxmox VE migration for Cincinnati and Northern Kentucky businesses, from inventory and storage to backups, testing, and cutover.
 keywords: VMware to Proxmox migration, Proxmox VE migration Cincinnati, VMware alternative Northern Kentucky, ESXi to Proxmox, IT contract consulting
 excerpt: Thinking about moving off VMware? Here is how to plan a Proxmox VE migration without surprises, written for businesses in Cincinnati and Northern Kentucky.
+author: Brandie Reynolds
+author_title: CIO, MGF Inc. Consulting
 ---
 
 Many businesses in Cincinnati and Northern Kentucky built their server rooms on VMware vSphere and ESXi years ago, and it served them well. Changes to VMware licensing and product packaging have pushed a lot of those same businesses to look at alternatives at renewal time. Proxmox Virtual Environment (Proxmox VE) is one of the options that comes up most often.

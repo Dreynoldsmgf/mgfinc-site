@@ -15,6 +15,8 @@ category: IT Contract Consulting
 description: One-sentence meta description.
 keywords: keyword one, keyword two
 excerpt: Short summary for the blog index.
+author: Brandie Reynolds
+author_title: CIO, MGF Inc. Consulting
 ---
 
 ## First section
@@ -33,3 +35,5 @@ python3 scripts/build-blog.py
 3. Commit the Markdown file and the generated HTML, `sitemap.xml`, and `robots.txt`. Pushing to `main` publishes the site.
 
 The slug becomes the URL: `/blog/your-slug/`. The index lists posts newest first.
+
+Every post is signed with an author byline. Include `author` and `author_title` in the front matter. If either field is omitted, the build uses `Brandie Reynolds` and `CIO, MGF Inc. Consulting`.

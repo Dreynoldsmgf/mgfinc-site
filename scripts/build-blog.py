@@ -18,6 +18,8 @@ ROOT = Path(__file__).resolve().parents[1]
 POSTS_DIR = ROOT / "blog" / "posts"
 BLOG_DIR = ROOT / "blog"
 SITE = "https://mgfinc.com"
+DEFAULT_AUTHOR = "Brandie Reynolds"
+DEFAULT_AUTHOR_TITLE = "CIO, MGF Inc. Consulting"
 ADDRESS = {
     "streetAddress": "5630 Limaburg Road",
     "addressLocality": "Burlington",
@@ -157,6 +159,8 @@ def parse_post(path: Path) -> dict:
     if re.search(r"^# ", body, re.M):
         raise SystemExit(f"{path} body must not contain an H1; the title is the H1")
     meta["excerpt"] = meta.get("excerpt") or meta["description"]
+    meta["author"] = meta.get("author") or DEFAULT_AUTHOR
+    meta["author_title"] = meta.get("author_title") or DEFAULT_AUTHOR_TITLE
     meta["body"] = body.strip() + "\n"
     meta["source"] = path.name
     return meta
@@ -238,7 +242,7 @@ def render_index(posts: list[dict]) -> str:
         href = f"/blog/{post['slug']}/"
         cards.append(
             f"""      <article class="blog-card">
-        <p class="blog-meta">{esc(format_date(post['date']))} · {esc(post['category'])}</p>
+        <p class="blog-meta">{esc(format_date(post['date']))} · {esc(post['category'])} · By {esc(post['author'])}, {esc(post['author_title'])}</p>
         <h2><a href="{href}">{esc(post['title'])}</a></h2>
         <p>{esc(post['excerpt'])}</p>
       </article>"""
@@ -282,7 +286,12 @@ def render_post(post: dict) -> str:
         "datePublished": post["date"],
         "keywords": post["keywords"],
         "mainEntityOfPage": canonical,
-        "author": {"@type": "Organization", "name": "MGF Inc.", "url": SITE + "/"},
+        "author": {
+            "@type": "Person",
+            "name": post["author"],
+            "jobTitle": post["author_title"].split(",")[0].strip(),
+            "worksFor": {"@type": "Organization", "name": "MGF Inc."},
+        },
         "publisher": {
             "@type": "Organization",
             "name": "MGF Inc.",
@@ -290,7 +299,8 @@ def render_post(post: dict) -> str:
             "address": {"@type": "PostalAddress", **ADDRESS},
         },
     }
-    extra = f"""<meta name="keywords" content="{esc(post['keywords'])}">
+    extra = f"""<meta name="author" content="{esc(post['author'])}">
+<meta name="keywords" content="{esc(post['keywords'])}">
 <meta property="og:title" content="{esc(post['title'])}">
 <meta property="og:description" content="{esc(post['description'])}">
 <meta property="og:url" content="{esc(canonical)}">
@@ -305,6 +315,7 @@ def render_post(post: dict) -> str:
     <article class="blog-post">
       <p class="blog-meta"><a href="/blog/">Blog</a> · {esc(format_date(post['date']))} · {esc(post['category'])}</p>
       <h1>{esc(post['title'])}</h1>
+      <p class="blog-byline">By {esc(post['author'])}, {esc(post['author_title'])}</p>
       {body}
       <div class="blog-cta">
         <p>Questions about a project or a hire? Tell us what you need and we will follow up.</p>
