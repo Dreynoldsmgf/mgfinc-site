@@ -60,9 +60,13 @@
       "title": "The Cardiff Giant",
       "description": "In 1869, well diggers in Cardiff unearthed a ten-foot stone giant that drew crowds from across New York before the hoax came apart.",
       "thumb": "ep02_cardiff_giant",
-      "published": false,
+      "published": true,
       "scheduled": "2026-12-29",
-      "links": {}
+      "links": {
+        "youtube": "https://www.youtube.com/shorts/NlIATsfHkOM",
+        "tiktok": "https://www.tiktok.com/@voicesmgfinc",
+        "facebook": "https://www.facebook.com/profile.php?id=61597821945010"
+      }
     },
     {
       "id": "ep03_ruby_slippers",
@@ -75,9 +79,13 @@
       "title": "Dorothy's Ruby Slippers",
       "description": "A pair of ruby slippers from The Wizard of Oz, on loan in Grand Rapids, vanished in a 2005 theft that gripped the town for years.",
       "thumb": "ep03_ruby_slippers",
-      "published": false,
+      "published": true,
       "scheduled": "2026-12-30",
-      "links": {}
+      "links": {
+        "youtube": "https://www.youtube.com/shorts/vDcOZL1w1u8",
+        "tiktok": "https://www.tiktok.com/@voicesmgfinc",
+        "facebook": "https://www.facebook.com/profile.php?id=61597821945010"
+      }
     },
     {
       "id": "ep04_centralia_pa",
@@ -90,9 +98,13 @@
       "title": "Centralia",
       "description": "A coal-mine fire started under Centralia in 1962 and never went out. Streets cracked, smoke rose through yards, and most of the town moved away.",
       "thumb": "ep04_centralia_pa",
-      "published": false,
+      "published": true,
       "scheduled": "2026-12-31",
-      "links": {}
+      "links": {
+        "youtube": "https://www.youtube.com/@SmallTownWildHistory",
+        "tiktok": "https://www.tiktok.com/@voicesmgfinc/video/7725607966497410317",
+        "facebook": "https://www.facebook.com/1437596966114784_122108885205594064"
+      }
     },
     {
       "id": "ep05_rabbit_hash_ky",
@@ -258,6 +270,77 @@
       "published": false,
       "scheduled": "",
       "links": {}
+    },
+    {
+      "id": "ep16_dish_tx",
+      "slug": "dish-tx",
+      "order": 17,
+      "label": "",
+      "town": "DISH",
+      "state": "TX",
+      "stateName": "Texas",
+      "title": "DISH",
+      "description": "In 2005, the Texas town of Clark renamed itself DISH.",
+      "thumb": "",
+      "published": false,
+      "scheduled": "",
+      "links": {}
+    },
+    {
+      "id": "ep17_peoria_il",
+      "slug": "peoria-il",
+      "order": 18,
+      "label": "",
+      "town": "Peoria",
+      "state": "IL",
+      "stateName": "Illinois",
+      "title": "The Moldy Melon",
+      "description": "A moldy cantaloupe from a Peoria market yielded a strain that made mass production of penicillin possible.",
+      "thumb": "",
+      "published": false,
+      "scheduled": "",
+      "links": {}
+    },
+    {
+      "id": "ep18_leadville_co",
+      "slug": "leadville-co",
+      "order": 19,
+      "label": "",
+      "town": "Leadville",
+      "state": "CO",
+      "stateName": "Colorado",
+      "title": "The 1896 Ice Palace",
+      "description": "In 1896, Leadville opened a palace built of ice.",
+      "thumb": "",
+      "published": false,
+      "scheduled": "",
+      "links": {}
+    }
+  ],
+  "remembrances": [
+    {
+      "town": "Elmwood",
+      "state": "IL",
+      "stateName": "Illinois",
+      "title": "Elmwood",
+      "description": "",
+      "status": "Coming soon"
+    },
+    {
+      "town": "Morton",
+      "state": "IL",
+      "stateName": "Illinois",
+      "title": "Morton",
+      "description": "Morton, Illinois, is known as the Pumpkin Capital of the World.",
+      "status": "Coming soon"
+    },
+    {
+      "town": "Pekin",
+      "state": "IL",
+      "stateName": "Illinois",
+      "title": "Pekin",
+      "description": "",
+      "status": "In production"
     }
   ]
 }
