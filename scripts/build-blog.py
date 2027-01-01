@@ -328,11 +328,15 @@ def faq_entities(body: str) -> list[dict]:
     answer_lines = []
     for line in section.splitlines():
         stripped = line.strip()
-        if stripped.startswith("**") and stripped.endswith("**"):
+        heading = stripped[4:] if stripped.startswith("### ") else ""
+        bold = stripped[2:-2] if stripped.startswith("**") and stripped.endswith("**") and stripped.count("**") == 2 else ""
+        if heading or bold:
             if question and answer_lines:
                 entities.append((question, " ".join(answer_lines)))
-            question = stripped[2:-2]
+            question = heading or bold
             answer_lines = []
+        elif stripped.startswith("## "):
+            break
         elif stripped and question:
             answer_lines.append(stripped)
     if question and answer_lines:
