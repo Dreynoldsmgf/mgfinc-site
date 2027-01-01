@@ -145,21 +145,27 @@ def replace_block(source: str, start: str, end: str, inner: str) -> str:
 def load_data() -> dict:
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     episodes = data.get("episodes") or []
-    if len(episodes) != 16:
-        raise SystemExit(f"Expected 16 episodes in {DATA_PATH}, found {len(episodes)}")
+    if len(episodes) < 16:
+        raise SystemExit(f"Expected the produced episode list in {DATA_PATH}, found {len(episodes)}")
     slugs = [ep["slug"] for ep in episodes]
     if len(set(slugs)) != len(slugs):
         raise SystemExit("Episode slugs must be unique")
     for ep in episodes:
-        thumb = ep["thumb"]
-        wide = ASSETS / "thumbs_wide" / f"{thumb}.jpg"
-        tall = ASSETS / "thumbs" / f"{thumb}.jpg"
-        if not wide.exists() or not tall.exists():
-            raise SystemExit(f"Missing thumbnail for {ep['id']}: {thumb}")
+        thumb = ep.get("thumb") or ""
+        if thumb:
+            wide = ASSETS / "thumbs_wide" / f"{thumb}.jpg"
+            tall = ASSETS / "thumbs" / f"{thumb}.jpg"
+            if not wide.exists() or not tall.exists():
+                raise SystemExit(f"Missing thumbnail for {ep['id']}: {thumb}")
+        elif ep.get("published"):
+            raise SystemExit(f"Published episode {ep['slug']} needs a thumbnail")
         if ep.get("published"):
             links = ep.get("links") or {}
             if not any(links.get(k) for k in ("youtube", "tiktok", "facebook")):
                 raise SystemExit(f"Published episode {ep['slug']} needs at least one platform link")
+    remembrances = data.get("remembrances") or []
+    if len(remembrances) != 3:
+        raise SystemExit(f"Expected 3 remembrance entries, found {len(remembrances)}")
     return data
 
 
@@ -191,22 +197,75 @@ def format_schedule(value: str) -> str:
         return "Coming soon"
     year, month, day = value.split("-")
     months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
-    return f"{months[int(month) - 1]} {int(day)}"
+    return f"{months[int(month) - 1]} {int(day)}, {year}"
+
+
+def soon_art(ep: dict) -> str:
+    thumb = ep.get("thumb") or ""
+    if not thumb:
+        return ""
+    return (
+        f'<picture><source srcset="/small-town-wild-history/assets/thumbs_wide/{esc(thumb)}.webp" type="image/webp">'
+        f'<img src="/small-town-wild-history/assets/thumbs_wide/{esc(thumb)}.jpg" alt="{esc(ep["title"])} thumbnail" '
+        f'width="1280" height="720" loading="lazy"></picture>'
+    )
+
+
+def episode_heading(ep: dict) -> str:
+    label = ep.get("label") or ""
+    place = f"{ep['town']}, {ep['state']}"
+    return f"{label} · {place}" if label else place
+
+
+def render_soon_cards(episodes: list[dict], status_for) -> str:
+    if not episodes:
+        return ""
+    cards = ['    <div class="stwh-soon">']
+    for ep in episodes:
+        art = soon_art(ep)
+        art_class = "" if art else " no-art"
+        cards.append(
+            f"""      <article class="stwh-soon-card{art_class}">
+        {art}
+        <div>
+          <strong>{esc(episode_heading(ep))}</strong>
+          <span>{esc(ep['title'])}</span>
+          <p>{esc(ep['description'])}</p>
+          <span>{esc(status_for(ep))}</span>
+        </div>
+      </article>"""
+        )
+    cards.append("    </div>")
+    return "\n".join(cards)
 
 
 def render_coming(episodes: list[dict]) -> str:
-    upcoming = [ep for ep in episodes if not ep.get("published")]
+    upcoming = [ep for ep in episodes if not ep.get("published") and ep.get("scheduled")]
     upcoming.sort(key=lambda ep: (ep.get("scheduled") or "9999-99-99", ep.get("order", 0)))
-    if not upcoming:
+    return render_soon_cards(
+        upcoming,
+        lambda ep: f"Coming soon · {format_schedule(ep.get('scheduled') or '')}",
+    )
+
+
+def render_more(episodes: list[dict]) -> str:
+    later = [ep for ep in episodes if not ep.get("published") and not ep.get("scheduled")]
+    later.sort(key=lambda ep: ep.get("order", 0))
+    return render_soon_cards(later, lambda ep: "More episodes on the way")
+
+
+def render_remembrances(items: list[dict]) -> str:
+    if not items:
         return ""
     cards = ['    <div class="stwh-soon">']
-    for ep in upcoming:
+    for item in items:
         cards.append(
-            f"""      <article class="stwh-soon-card">
-        <picture><source srcset="/small-town-wild-history/assets/thumbs_wide/{esc(ep['thumb'])}.webp" type="image/webp"><img src="/small-town-wild-history/assets/thumbs_wide/{esc(ep['thumb'])}.jpg" alt="{esc(ep['title'])} thumbnail" width="1280" height="720" loading="lazy"></picture>
+            f"""      <article class="stwh-soon-card no-art">
         <div>
-          <strong>{esc(ep.get('label') or '')} · {esc(ep['town'])}, {esc(ep['state'])}</strong>
-          <span>{esc(ep['title'])} · {esc(format_schedule(ep.get('scheduled') or ''))}</span>
+          <strong>{esc(item['town'])}, {esc(item['state'])}</strong>
+          <span>{esc(item['title'])}</span>
+          {f"<p>{esc(item['description'])}</p>" if item.get('description') else ""}
+          <span>{esc(item.get('status') or 'Coming soon')}</span>
         </div>
       </article>"""
         )
@@ -318,6 +377,13 @@ def main() -> None:
     hub = HUB_PATH.read_text(encoding="utf-8")
     hub = replace_block(hub, "<!-- STWH_EPISODES_START -->", "<!-- STWH_EPISODES_END -->", render_cards(episodes))
     hub = replace_block(hub, "<!-- STWH_COMING_START -->", "<!-- STWH_COMING_END -->", render_coming(episodes))
+    hub = replace_block(hub, "<!-- STWH_MORE_START -->", "<!-- STWH_MORE_END -->", render_more(episodes))
+    hub = replace_block(
+        hub,
+        "<!-- STWH_REMEMBRANCES_START -->",
+        "<!-- STWH_REMEMBRANCES_END -->",
+        render_remembrances(data.get("remembrances") or []),
+    )
     HUB_PATH.write_text(hub, encoding="utf-8")
 
     published = [ep for ep in episodes if ep.get("published")]

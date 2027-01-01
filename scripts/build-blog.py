@@ -125,6 +125,9 @@ STATIC_PAGES = [
     "/small-town-wild-history/",
     "/small-town-wild-history/olympia-springs-ky/",
     "/small-town-wild-history/vulcan-wv/",
+    "/small-town-wild-history/cardiff-ny/",
+    "/small-town-wild-history/grand-rapids-mn/",
+    "/small-town-wild-history/centralia-pa/",
     "/blog/",
 ]
 
@@ -448,7 +451,13 @@ def render_post(post: dict, posts: list[dict]) -> str:
 
 def write_sitemap(posts: list[dict]) -> None:
     latest = max((post["updated"] for post in posts), default="2026-12-30")
-    entries = [(path, latest if path.startswith("/blog") else "2026-12-30") for path in STATIC_PAGES]
+    entries = [
+        (
+            path,
+            latest if path.startswith("/blog") else ("2027-01-01" if path.startswith("/small-town-wild-history") else "2026-12-30"),
+        )
+        for path in STATIC_PAGES
+    ]
     entries.extend((f"/blog/{post['slug']}/", post["updated"]) for post in posts)
     items = "\n".join(
         f"  <url><loc>{SITE}{path}</loc><lastmod>{modified}</lastmod></url>"

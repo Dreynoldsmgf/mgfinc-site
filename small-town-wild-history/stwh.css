@@ -1,4 +1,8 @@
 body.stwh{background:#f4efe4}
+body.stwh section[id]{scroll-margin-top:120px}
+@media(max-width:900px){
+  body.stwh section[id]{scroll-margin-top:80px}
+}
 .stwh-hero{background:#1b2a24;color:#fff;padding:0}
 .stwh-hero-media{background:#1b2a24;overflow:hidden;max-width:1120px;margin:0 auto;aspect-ratio:12/5}
 .stwh-hero-media picture,.stwh-hero-media img,.stwh-hero-media video{display:block;width:100%;height:100%;object-fit:cover}
@@ -28,7 +32,9 @@ body.stwh{background:#f4efe4}
 .stwh-soon-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
 .stwh-soon-card div{padding:12px 14px 14px}
 .stwh-soon-card strong{display:block;color:var(--navy);font-size:.95rem}
-.stwh-soon-card span{color:var(--muted);font-size:.85rem}
+.stwh-soon-card span{display:block;color:var(--muted);font-size:.85rem;margin-top:4px}
+.stwh-soon-card p{margin:8px 0 0;color:#475569;font-size:.9rem;line-height:1.4}
+.stwh-soon-card.no-art{border-top:4px solid var(--gold)}
 .stwh-story{max-width:720px}
 .stwh-credit{max-width:760px;color:#475569}
 .stwh-episode{padding:48px 0 24px}
